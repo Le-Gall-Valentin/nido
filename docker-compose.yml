@@ -28,12 +28,11 @@ services:
       retries: 10
 
   # Catches every mail the app sends in development and shows it at http://localhost:8025, with an
-  # "HTML Check" tab listing what each mail client would not render. Off by default:
-  #   docker compose --profile mail up -d
-  # then set NIDO_SMTP_HOST=localhost, NIDO_SMTP_PORT=1025, NIDO_SMTP_SECURITY=none (see .env.example).
+  # "HTML Check" tab listing what each mail client would not render. It starts with the rest of the
+  # stack; to send to it, set NIDO_SMTP_HOST=localhost, NIDO_SMTP_PORT=1025, NIDO_SMTP_SECURITY=none
+  # (see .env.example).
   mailpit:
     image: axllent/mailpit:v1.31.3
-    profiles: ["mail"]
     ports:
       - "1025:1025"
       - "8025:8025"
