@@ -179,7 +179,7 @@ export function ProfileEditSection({ user, onPatch, onUpdateProfile }: ProfileEd
               role={flash.kind === 'success' ? 'status' : 'alert'}
               className={`mb-3 text-xs px-3 py-2 rounded-lg ${flash.kind === 'success' ? 'bg-status-green-dim text-status-green' : 'bg-status-red-dim text-status-red'}`}
             >
-              {t(flash.key, flash.values)}
+              {t(flash.key, flash.values ?? {})}
             </div>
           )}
           <div className="flex justify-end gap-2 mt-1">

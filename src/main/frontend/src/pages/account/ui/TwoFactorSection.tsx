@@ -54,7 +54,7 @@ export function TwoFactorSection({ user, onPatch, api }: TwoFactorSectionProps) 
           role={flash.kind === 'success' ? 'status' : 'alert'}
           className={`mx-7 mb-4 text-xs px-3 py-2 rounded-lg ${flash.kind === 'success' ? 'bg-status-green-dim text-status-green' : 'bg-status-red-dim text-status-red'}`}
         >
-          {t(flash.key, flash.values)}
+          {t(flash.key, flash.values ?? {})}
         </div>
       )}
 

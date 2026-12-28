@@ -131,7 +131,7 @@ async function realT(language: 'en' | 'fr') {
   await instance.init({
     lng: language, fallbackLng: false, ns: ['calendar'], defaultNS: 'calendar',
     resources: { en: { calendar: en }, fr: { calendar: fr } },
-    interpolation: { escapeValue: false }, initImmediate: false,
+    interpolation: { escapeValue: false }, initAsync: false,
   })
   return instance.getFixedT(null, 'calendar') as unknown as (key: string, options?: Record<string, unknown>) => string
 }

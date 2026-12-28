@@ -103,7 +103,7 @@ export function MailSetupStep({ sentTo, resendAfterSeconds, api, onSuccess, onBa
         {error && (
           <div role="alert" className="mb-3 flex items-center gap-2 rounded-[10px] bg-status-red-dim px-3.5 py-[11px] text-[13.5px] text-status-red">
             <AlertTriangle className="size-3.5 shrink-0" />
-            {t(error.key, error.values)}
+            {t(error.key, error.values ?? {})}
           </div>
         )}
         <Button

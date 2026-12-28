@@ -41,7 +41,7 @@ export function RequestResetForm({ api, labelId, onSent }: Props) {
     <form onSubmit={(e) => void handleSubmit(e)} aria-labelledby={labelId} className="flex flex-col gap-4">
       {error && (
         <div id={errorId}>
-          <Alert variant="error">{t(error.key, error.seconds === undefined ? undefined : { seconds: error.seconds })}</Alert>
+          <Alert variant="error">{t(error.key, error.seconds === undefined ? {} : { seconds: error.seconds })}</Alert>
         </div>
       )}
       <Input

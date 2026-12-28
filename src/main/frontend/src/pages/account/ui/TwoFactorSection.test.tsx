@@ -11,7 +11,7 @@ import { NetworkError, RateLimitError } from '@/shared/lib'
 import { TwoFactorSection } from './TwoFactorSection'
 
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (k: string, o?: Record<string, unknown>) => (o ? `${k}:${JSON.stringify(o)}` : k) }),
+  useTranslation: () => ({ t: (k: string, o?: Record<string, unknown>) => (o && Object.keys(o).length ? `${k}:${JSON.stringify(o)}` : k) }),
 }))
 
 vi.mock('@/features/two-factor', async (importOriginal) => ({

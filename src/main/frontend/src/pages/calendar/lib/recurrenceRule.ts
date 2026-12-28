@@ -1,7 +1,12 @@
 import type { DayRule, RecurrenceInterval, RecurringEventSeries, Weekday } from '@/entities/calendar'
 import { isValidIso } from './calendarWindow'
 
-type Translate = (key: string, options?: Record<string, unknown>) => string
+// Two call shapes rather than an optional second parameter: i18next's own t has no
+// `(key, options?)` overload, so an optional parameter here would reject it.
+type Translate = {
+  (key: string): string
+  (key: string, options: Record<string, unknown>): string
+}
 
 /** Monday first, as the server counts weeks (WKST=MO). */
 export const WEEKDAYS: readonly Weekday[] = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY']

@@ -10,7 +10,7 @@ import { NetworkError, RateLimitError, ServerError } from '@/shared/lib'
 type DisableApi = Pick<ITwoFactorMethodsApi, 'disable' | 'sendDisableCode'>
 
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (k: string, o?: Record<string, unknown>) => (o ? `${k}:${JSON.stringify(o)}` : k) }),
+  useTranslation: () => ({ t: (k: string, o?: Record<string, unknown>) => (o && Object.keys(o).length ? `${k}:${JSON.stringify(o)}` : k) }),
 }))
 
 function fill(code: string) {

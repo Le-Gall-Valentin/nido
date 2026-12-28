@@ -63,7 +63,7 @@ export function NewPasswordForm({ onSave, username, labelId, onDone, onInvalid }
       {username && <input type="text" name="username" autoComplete="username" value={username} readOnly hidden />}
       {error && (
         <div id={errorId}>
-          <Alert variant="error">{t(error.key, error.seconds === undefined ? undefined : { seconds: error.seconds })}</Alert>
+          <Alert variant="error">{t(error.key, error.seconds === undefined ? {} : { seconds: error.seconds })}</Alert>
         </div>
       )}
       <div className="flex flex-col gap-1.5">
