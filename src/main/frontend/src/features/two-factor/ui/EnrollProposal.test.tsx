@@ -5,7 +5,7 @@ import { MethodUnavailableError, ResendTooSoonError, SendLimitError } from '../m
 import { NetworkError, RateLimitError } from '@/shared/lib'
 
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (k: string, o?: Record<string, unknown>) => (o ? `${k}:${JSON.stringify(o)}` : k) }),
+  useTranslation: () => ({ t: (k: string, o?: Record<string, unknown>) => (o && Object.keys(o).length ? `${k}:${JSON.stringify(o)}` : k) }),
 }))
 
 function setup(mailAvailable: boolean, setupMail = vi.fn()) {

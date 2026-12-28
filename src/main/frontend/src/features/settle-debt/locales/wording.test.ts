@@ -13,7 +13,7 @@ async function makeT(language: 'en' | 'fr') {
     defaultNS: 'settleDebt',
     resources: { en: { settleDebt: en }, fr: { settleDebt: fr } },
     interpolation: { escapeValue: false },
-    initImmediate: false,
+    initAsync: false,
   })
   return instance.getFixedT(null, 'settleDebt')
 }

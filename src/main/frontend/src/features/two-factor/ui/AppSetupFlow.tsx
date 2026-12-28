@@ -165,7 +165,7 @@ export function AppSetupFlow({ api, onSuccess, onDismiss, dismissLabel }: AppSet
             className="flex items-center gap-2 rounded-[10px] bg-status-red-dim px-3.5 py-[11px] text-[13.5px] text-status-red mb-3"
           >
             <AlertTriangle className="size-3.5 shrink-0" />
-            {t(error.key, error.values)}
+            {t(error.key, error.values ?? {})}
           </div>
         )}
 

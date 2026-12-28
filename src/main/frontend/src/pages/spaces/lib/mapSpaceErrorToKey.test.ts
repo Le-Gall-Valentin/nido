@@ -194,7 +194,7 @@ describe('mapSpaceErrorToKey — every produced key resolves to a real translati
       defaultNS: 'spaces',
       resources: { en: { spaces: en }, fr: { spaces: fr } },
       interpolation: { escapeValue: false },
-      initImmediate: false,
+      initAsync: false,
     })
     return instance
   }

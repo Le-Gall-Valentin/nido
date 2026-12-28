@@ -6,7 +6,7 @@ import { EventFormModal, type EventFormModalProps } from './EventFormModal'
 
 /** A `t` that shows what it was asked: the key, and the values it was given if any. */
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string, options?: Record<string, unknown>) => (options ? `${key}:${JSON.stringify(options)}` : key) }),
+  useTranslation: () => ({ t: (key: string, options?: Record<string, unknown>) => (options && Object.keys(options).length ? `${key}:${JSON.stringify(options)}` : key) }),
 }))
 
 const initial: EventInput = {

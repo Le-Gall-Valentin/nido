@@ -1,6 +1,11 @@
 import { CalendarSyncError, SYNC_REASONS } from '@/entities/calendar'
 
-type Translate = (key: string, options?: Record<string, unknown>) => string
+// Two call shapes rather than an optional second parameter: i18next's own t has no
+// `(key, options?)` overload, so an optional parameter here would reject it.
+type Translate = {
+  (key: string): string
+  (key: string, options: Record<string, unknown>): string
+}
 
 /** The details the server gives for an event it does not import, each worded under `import.ignored_reason`. */
 export const IGNORED_DETAILS = [

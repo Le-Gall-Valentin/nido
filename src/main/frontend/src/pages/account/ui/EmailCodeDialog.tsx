@@ -68,7 +68,7 @@ export function EmailCodeDialog({ sentTo, previousAddress, resendAfterSeconds, o
         {error && (
           <div role="alert" className="mb-3 flex items-center gap-2 rounded-[10px] bg-status-red-dim px-3.5 py-[11px] text-[13.5px] text-status-red">
             <AlertTriangle className="size-3.5 shrink-0" />
-            {t(error.key, error.values)}
+            {t(error.key, error.values ?? {})}
           </div>
         )}
         <Button type="submit" isLoading={isLoading} className="mt-2 w-full py-3" variant="primary">

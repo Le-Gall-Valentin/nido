@@ -63,7 +63,7 @@ export function EventFormModal({
   const submit = () => {
     const sent = recurring ? toRecurrence(recurrence.draft, form.startDate) : null
     const problem = eventFormProblem(form, sent)
-    if (problem) return setError(t(problem.key, problem.values))
+    if (problem) return setError(t(problem.key, problem.values ?? {}))
     setError(null)
     onSubmit({ ...form, title: form.title.trim() }, sent)
   }

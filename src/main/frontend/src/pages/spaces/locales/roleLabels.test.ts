@@ -27,7 +27,7 @@ async function makeI18n(language: 'en' | 'fr') {
       fr: { space: fr, spaces: spacesFr },
     },
     interpolation: { escapeValue: false },
-    initImmediate: false,
+    initAsync: false,
   })
   return instance
 }

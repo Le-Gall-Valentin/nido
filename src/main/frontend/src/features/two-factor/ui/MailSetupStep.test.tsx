@@ -9,7 +9,7 @@ import { NetworkError, RateLimitError, ServerError } from '@/shared/lib'
 import type { ITwoFactorMethodsApi } from '../model/ITwoFactorMethodsApi'
 
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (k: string, o?: Record<string, unknown>) => (o ? `${k}:${JSON.stringify(o)}` : k) }),
+  useTranslation: () => ({ t: (k: string, o?: Record<string, unknown>) => (o && Object.keys(o).length ? `${k}:${JSON.stringify(o)}` : k) }),
 }))
 
 function fill(container: HTMLElement, code: string) {

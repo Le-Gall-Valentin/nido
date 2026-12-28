@@ -16,7 +16,7 @@ async function makeT(language: 'en' | 'fr') {
     defaultNS: 'dashboard',
     resources: { en: { dashboard: en }, fr: { dashboard: fr } },
     interpolation: { escapeValue: false },
-    initImmediate: false,
+    initAsync: false,
   })
   return instance.getFixedT(null, 'dashboard')
 }

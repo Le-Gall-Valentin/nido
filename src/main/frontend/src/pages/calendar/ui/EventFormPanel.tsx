@@ -68,7 +68,7 @@ export function EventFormPanel({
     setError(null)
     // An interval over the server's limit is said as the form says it; any other failure, as a failed save.
     const onError = (failure: Error) => setError(failure instanceof IntervalTooLargeError
-      ? t(intervalTooLarge.key, intervalTooLarge.values) : t('form.save_failed'))
+      ? t(intervalTooLarge.key, intervalTooLarge.values ?? {}) : t('form.save_failed'))
     const onSuccess = () => onClose()
 
     if (series && recurrence) {

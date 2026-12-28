@@ -159,7 +159,7 @@ export function CodeStep({
             }`}
           >
             {notice.tone === 'ok' ? <CheckCircle2 className="size-3.5 shrink-0" /> : <AlertTriangle className="size-3.5 shrink-0" />}
-            {t(notice.key, notice.values)}
+            {t(notice.key, notice.values ?? {})}
           </div>
         )}
 
