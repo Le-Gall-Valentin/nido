@@ -33,7 +33,6 @@ services:
   # then set NIDO_SMTP_HOST=localhost, NIDO_SMTP_PORT=1025, NIDO_SMTP_SECURITY=none (see .env.example).
   mailpit:
     image: axllent/mailpit:v1.31.3
-    profiles: ["mail"]
     ports:
       - "1025:1025"
       - "8025:8025"
