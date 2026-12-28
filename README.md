@@ -221,7 +221,7 @@ Frontend with hot reload: `cd src/main/frontend && npm install && npm run dev` (
 set `NIDO_CORS_ALLOWED_ORIGINS` accordingly).
 
 Tests: `./mvnw test` (integration tests use Testcontainers: a running Docker daemon is required), and
-`npx vitest run` in `src/main/frontend`. Mail in development: `docker compose --profile mail up -d`, then
+`npx vitest run` in `src/main/frontend`. Mail in development: Mailpit starts with `make up`, then apply
 the Mailpit settings of `.env.example`.
 
 ## License
