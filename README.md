@@ -209,7 +209,8 @@ Spring Boot (Java 21) backend with an embedded React/TypeScript frontend, built 
 - Java 21, Spring Boot 4, Spring Data JPA + PostgreSQL, Liquibase, Spring Security + JWT, optional two-factor authentication (authenticator app or code by mail)
 - Redis (rate limiting, ephemeral stores)
 - React/TypeScript frontend (`src/main/frontend`), bundled at build time
-- Java 21+, Docker; Node.js is provided at build time by the Maven frontend plugin
+- Java 21+, Docker; Node.js is provided at build time by the Maven frontend plugin, and
+  `src/main/frontend/.nvmrc` names the same version for working on the frontend directly (`nvm use`)
 
 ```bash
 cp .env.example .env     # development configuration
